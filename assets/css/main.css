@@ -1,0 +1,105 @@
+/* Layout and typography modeled on the academicpages / Minimal Mistakes theme */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; background: #fff; -webkit-text-size-adjust: 100%; }
+@media (min-width: 80em) { html { font-size: 18px; } }
+
+body {
+  margin: 0;
+  color: #494e52;
+  font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "Roboto", "Segoe UI",
+               "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: #007bb6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { margin: 2em 0 0.5em; line-height: 1.2; font-weight: bold; }
+h1 { font-size: 1.563em; }
+h2 { font-size: 1.25em; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  border-bottom: 1px solid #f2f3f3;
+  animation: intro 0.3s both;
+  animation-delay: 0.15s;
+}
+.masthead__inner-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 2em;
+}
+.masthead a { color: #494e52; font-size: 0.875em; }
+.masthead a:hover { color: #007bb6; text-decoration: none; }
+.masthead .site-title { font-weight: 700; font-size: 1em; }
+
+/* ---------- Main layout ---------- */
+#main {
+  max-width: 1280px;
+  margin: 2em auto 0;
+  padding: 0 1em 4em;
+  animation: intro 0.3s both;
+  animation-delay: 0.35s;
+}
+
+.sidebar { margin-bottom: 1.5em; }
+.author__avatar img {
+  max-width: 175px;
+  width: 100%;
+  border-radius: 20%;
+  padding: 5px;
+  border: 1px solid #f2f3f3;
+}
+.author__name { margin: 10px 0; font-size: 1em; }
+.author__bio { margin: 10px 0 20px; font-size: 0.75em; }
+.author__urls { list-style: none; margin: 0; padding: 0; }
+.author__urls li {
+  font-size: 0.75em;
+  line-height: 1.5;
+  padding: 0.125em 0;
+  white-space: nowrap;
+}
+.author__urls a { color: inherit; }
+.author__urls a:hover { color: #007bb6; text-decoration: none; }
+.author__urls i { width: 1.25em; text-align: center; margin-right: 0.25em; }
+
+.page__title { margin-top: 0; line-height: 1; }
+.page__content h2 { padding-bottom: 0.5em; border-bottom: 1px solid #f2f3f3; }
+.page__content ul { padding-left: 1.25em; }
+.page__content li { margin-bottom: 0.25em; }
+
+.venue { color: green; font-style: italic; }
+.date { color: #7a8288; }
+
+/* Desktop: sticky sidebar on the left, content on the right */
+@media (min-width: 57.8125em) {
+  #main { display: flex; align-items: flex-start; }
+  .sidebar {
+    flex: 0 0 15.25%;
+    margin-right: 1.7%;
+    position: sticky;
+    top: 2em;
+  }
+  .page {
+    flex: 1 1 auto;
+    padding-left: 4.24%;
+    padding-right: 16.95%;
+  }
+}
+
+/* Mobile: compact horizontal author block */
+@media (max-width: 57.8125em) {
+  .sidebar { display: flex; flex-wrap: wrap; align-items: center; gap: 1em; }
+  .author__avatar img { max-width: 110px; }
+  .author__urls { display: flex; flex-wrap: wrap; gap: 0.25em 1em; flex-basis: 100%; }
+}
+
+@keyframes intro {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
